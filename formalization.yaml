@@ -1,0 +1,929 @@
+version: "v0.4"
+project:
+  name: Winning Probability Spectra of Balanced Nontransitive Triples of Dice with a Fixed Number of Faces
+  description: >-
+    Determine the common winning probabilities of balanced triples with
+    specified face counts. Characterize equality in the elementary
+    lower bound for the largest score when the three counts coincide.
+  authors: [Jin Xu]
+  responsible_maintainers: [Jin Xu]
+  license: MIT
+repository:
+  role: substantive-development
+classification:
+  arxiv: [math.CO]
+  msc2020: [05A05, 05A15, 60C05]
+sources:
+  - title: Winning Probability Spectra of Balanced Nontransitive Triples of Dice with a Fixed Number of Faces
+    type: article
+    id: 10.5281/zenodo.25635100
+    location: https://doi.org/10.5281/zenodo.25635100
+    relationship: formalizes
+    authors: [Jin Xu]
+    note: Version v2 of the article and the accompanying proofs.
+status:
+  scope: >-
+    The 15 groups in the statement index of version v2, including examples,
+    boundary cases and the numerical totals computed from the formulas.
+    All 218 public Lean theorems are targets. The only proof placeholders
+    are in the independent Challenge required for comparison.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      models: [GPT-6]
+      framework: OpenAI Codex
+      tool_setup: >-
+        OpenAI Codex assisted extensively with research, mathematical
+        arguments, writing, the Lean development, testing, statement
+        extraction and verification setup. Lean 4.37.1 and its standard
+        library are the only Lean dependencies.
+  notes: Jin Xu is the responsible maintainer.
+fidelity:
+  divergences: >-
+    Several declarations can implement one result. A word gives the owners
+    of labels in increasing order. Rational inequalities are cross-multiplied.
+    Floors involving the golden ratio use integer quadratic constraints.
+    Prefix encodes impossibility by zero and a finite score by its successor.
+    The cost model counts cell and query operations for a supplied grid
+    denominator. Interpreter timings and literature claims are outside scope.
+review:
+  status: agent-reviewed
+  notes: Internal checking of the statement mapping and proofs. No external peer review is claimed.
+alignment:
+  namespace: Dice
+  statements:
+    - source: "Theorem 3, first part, and Lemma 6 Fixed first two scores, interval for the third"
+      lean: Dice.Transfer.boxCons
+      module: Solution
+      status: proved
+    - source: "Theorem 3, first part, and Lemma 6 Fixed first two scores, interval for the third"
+      lean: Dice.Transfer.gap_balance
+      module: Solution
+      status: proved
+    - source: "Theorem 3, first part, and Lemma 6 Fixed first two scores, interval for the third"
+      lean: Dice.Transfer.hi_down
+      module: Solution
+      status: proved
+    - source: "Theorem 3, first part, and Lemma 6 Fixed first two scores, interval for the third"
+      lean: Dice.Transfer.lo_down
+      module: Solution
+      status: proved
+    - source: "Theorem 3, first part, and Lemma 6 Fixed first two scores, interval for the third"
+      lean: Dice.Transfer.lo_hi
+      module: Solution
+      status: proved
+    - source: "Theorem 3, first part, and Lemma 6 Fixed first two scores, interval for the third"
+      lean: Dice.Transfer.lower_upper
+      module: Solution
+      status: proved
+    - source: "Theorem 3, first part, and Lemma 6 Fixed first two scores, interval for the third"
+      lean: Dice.Transfer.raise_one
+      module: Solution
+      status: proved
+    - source: "Theorem 3, first part, and Lemma 6 Fixed first two scores, interval for the third"
+      lean: Dice.Transfer.drop_one
+      module: Solution
+      status: proved
+    - source: "Theorem 3, first part, and Lemma 6 Fixed first two scores, interval for the third"
+      lean: Dice.Transfer.gap_zero
+      module: Solution
+      status: proved
+    - source: "Theorem 3, first part, and Lemma 6 Fixed first two scores, interval for the third"
+      lean: Dice.Transfer.cross
+      module: Solution
+      status: proved
+    - source: "Theorem 3, first part, and Lemma 6 Fixed first two scores, interval for the third / Theorem 3, second part, and Lemma 7 Coordinatewise dominance and uniform sharpness of the quarter bound"
+      lean: Dice.Transfer.lower_sum
+      module: Solution
+      status: proved
+    - source: "Theorem 3, first part, and Lemma 6 Fixed first two scores, interval for the third"
+      lean: Dice.Transfer.mono_second
+      module: Solution
+      status: proved
+    - source: "Theorem 3, first part, and Lemma 6 Fixed first two scores, interval for the third / Theorem 3, second part, and Lemma 7 Coordinatewise dominance and uniform sharpness of the quarter bound"
+      lean: Dice.Transfer.raise_sum
+      module: Solution
+      status: proved
+    - source: "Theorem 1, proof in Section 3 Equal-size spectrum and nonemptiness"
+      lean: Dice.box_lift
+      module: Solution
+      status: proved
+    - source: "Theorem 1, proof in Section 3 Equal-size spectrum and nonemptiness"
+      lean: Dice.sum_lift
+      module: Solution
+      status: proved
+    - source: "Theorem 1, proof in Section 3 Equal-size spectrum and nonemptiness"
+      lean: Dice.lower_lift
+      module: Solution
+      status: proved
+    - source: "Theorem 1, proof in Section 3 Equal-size spectrum and nonemptiness"
+      lean: Dice.upper_lift
+      module: Solution
+      status: proved
+    - source: "Theorem 1, proof in Section 3 Equal-size spectrum and nonemptiness"
+      lean: Dice.lower_zero
+      module: Solution
+      status: proved
+    - source: "Theorem 1, proof in Section 3 Equal-size spectrum and nonemptiness"
+      lean: Dice.upper_zero
+      module: Solution
+      status: proved
+    - source: "Section 2, equation (4) and Lemma 5 Exact comparison intervals for fixed slot multisets"
+      lean: Dice.extract_slots
+      module: Solution
+      status: proved
+    - source: "Theorem 1, proof in Section 3 Equal-size spectrum and nonemptiness"
+      lean: Dice.spectrum_three
+      module: Solution
+      status: proved
+    - source: "Theorem 1, proof in Section 3 Equal-size spectrum and nonemptiness"
+      lean: Dice.spectrum_four
+      module: Solution
+      status: proved
+    - source: "Theorem 1, proof in Section 3 Equal-size spectrum and nonemptiness / Section 6 and Table 1, six-faced entry Six-sided obstruction and full spectrum"
+      lean: Dice.spectrum_six
+      module: Solution
+      status: proved
+    - source: "Theorem 1, proof in Section 3 Equal-size spectrum and nonemptiness"
+      lean: Dice.length_two
+      module: Solution
+      status: proved
+    - source: "Theorem 1, proof in Section 3 Equal-size spectrum and nonemptiness"
+      lean: Dice.spectrum_small_empty
+      module: Solution
+      status: proved
+    - source: "Theorem 1, proof in Section 3 Equal-size spectrum and nonemptiness"
+      lean: Dice.wins_cat
+      module: Solution
+      status: proved
+    - source: "Theorem 1, proof in Section 3 Equal-size spectrum and nonemptiness"
+      lean: Dice.spectrum_add_two
+      module: Solution
+      status: proved
+    - source: "Theorem 1, proof in Section 3 Equal-size spectrum and nonemptiness"
+      lean: Dice.spectrum_nonempty
+      module: Solution
+      status: proved
+    - source: "Proposition 11 and equations (14)–(16) Prefix recurrence, reversal, recovery, endpoint table, word size and operation bound"
+      lean: Dice.row_complement
+      module: Solution
+      status: proved
+    - source: "Theorem 3, first part, and Lemma 6 Fixed first two scores, interval for the third / Proposition 11 and equations (14)–(16) Prefix recurrence, reversal, recovery, endpoint table, word size and operation bound"
+      lean: Dice.complement
+      module: Solution
+      status: proved
+    - source: "Proposition 11 and equations (14)–(16) Prefix recurrence, reversal, recovery, endpoint table, word size and operation bound"
+      lean: Dice.diagonal_bound
+      module: Solution
+      status: proved
+    - source: "Section 2, equation (4) and Lemma 5 Exact comparison intervals for fixed slot multisets"
+      lean: Dice.Construct.positions_length
+      module: Solution
+      status: proved
+    - source: "Section 2, equation (4) and Lemma 5 Exact comparison intervals for fixed slot multisets"
+      lean: Dice.Construct.perm_sum
+      module: Solution
+      status: proved
+    - source: "Section 2, equation (4) and Lemma 5 Exact comparison intervals for fixed slot multisets"
+      lean: Dice.Construct.sum_succ
+      module: Solution
+      status: proved
+    - source: "Section 2, equation (4) and Lemma 5 Exact comparison intervals for fixed slot multisets"
+      lean: Dice.Construct.positions_scores
+      module: Solution
+      status: proved
+    - source: "Section 2, equation (4) and Lemma 5 Exact comparison intervals for fixed slot multisets"
+      lean: Dice.Construct.insert_same
+      module: Solution
+      status: proved
+    - source: "Section 2, equation (4) and Lemma 5 Exact comparison intervals for fixed slot multisets"
+      lean: Dice.Construct.insert_other
+      module: Solution
+      status: proved
+    - source: "Section 2, equation (4) and Lemma 5 Exact comparison intervals for fixed slot multisets"
+      lean: Dice.Construct.cut
+      module: Solution
+      status: proved
+    - source: "Section 2, equation (4) and Lemma 5 Exact comparison intervals for fixed slot multisets"
+      lean: Dice.Construct.row_bounds
+      module: Solution
+      status: proved
+    - source: "Section 2, equation (4) and Lemma 5 Exact comparison intervals for fixed slot multisets"
+      lean: Dice.Construct.bounds
+      module: Solution
+      status: proved
+    - source: "Section 2, equation (4) and Lemma 5 Exact comparison intervals for fixed slot multisets"
+      lean: Dice.Construct.seed
+      module: Solution
+      status: proved
+    - source: "Section 2, equation (4) and Lemma 5 Exact comparison intervals for fixed slot multisets"
+      lean: Dice.Construct.add_wins
+      module: Solution
+      status: proved
+    - source: "Section 2, equation (4) and Lemma 5 Exact comparison intervals for fixed slot multisets"
+      lean: Dice.Construct.at_slots
+      module: Solution
+      status: proved
+    - source: "Section 2, equation (4) and Lemma 5 Exact comparison intervals for fixed slot multisets"
+      lean: Dice.Construct.interval
+      module: Solution
+      status: proved
+    - source: "Section 2, equation (4) and Lemma 5 Exact comparison intervals for fixed slot multisets"
+      lean: Dice.Construct.positions_box
+      module: Solution
+      status: proved
+    - source: "Section 2, equation (4) and Lemma 5 Exact comparison intervals for fixed slot multisets"
+      lean: Dice.Construct.add_low_c
+      module: Solution
+      status: proved
+    - source: "Section 2, equation (4) and Lemma 5 Exact comparison intervals for fixed slot multisets"
+      lean: Dice.Construct.positions_bounds
+      module: Solution
+      status: proved
+    - source: "Section 2, equation (4) and Lemma 5 Exact comparison intervals for fixed slot multisets"
+      lean: Dice.Construct.fixed_iff
+      module: Solution
+      status: proved
+    - source: "Section 2, equation (4) and Lemma 5 Exact comparison intervals for fixed slot multisets"
+      lean: Dice.slots_realize
+      module: Solution
+      status: proved
+    - source: "Table 1 and REPRODUCE.md, Gap recurrence Slot recurrence and boundary checks for three through eight faces"
+      lean: Dice.someLe_iff
+      module: Solution
+      status: proved
+    - source: "Table 1 and REPRODUCE.md, Gap recurrence Slot recurrence and boundary checks for three through eight faces"
+      lean: Dice.strip_length
+      module: Solution
+      status: proved
+    - source: "Table 1 and REPRODUCE.md, Gap recurrence Slot recurrence and boundary checks for three through eight faces"
+      lean: Dice.strip_sum
+      module: Solution
+      status: proved
+    - source: "Table 1 and REPRODUCE.md, Gap recurrence Slot recurrence and boundary checks for three through eight faces"
+      lean: Dice.strip_box
+      module: Solution
+      status: proved
+    - source: "Table 1 and REPRODUCE.md, Gap recurrence Slot recurrence and boundary checks for three through eight faces"
+      lean: Dice.sum_le_box
+      module: Solution
+      status: proved
+    - source: "Table 1 and REPRODUCE.md, Gap recurrence Slot recurrence and boundary checks for three through eight faces"
+      lean: Dice.strip_bound
+      module: Solution
+      status: proved
+    - source: "Table 1 and REPRODUCE.md, Gap recurrence Slot recurrence and boundary checks for three through eight faces"
+      lean: Dice.hi_zero
+      module: Solution
+      status: proved
+    - source: "Table 1 and REPRODUCE.md, Gap recurrence Slot recurrence and boundary checks for three through eight faces"
+      lean: Dice.hi_succ
+      module: Solution
+      status: proved
+    - source: "Table 1 and REPRODUCE.md, Gap recurrence Slot recurrence and boundary checks for three through eight faces"
+      lean: Dice.strip_upper
+      module: Solution
+      status: proved
+    - source: "Table 1 and REPRODUCE.md, Gap recurrence Slot recurrence and boundary checks for three through eight faces"
+      lean: Dice.upper_bound
+      module: Solution
+      status: proved
+    - source: "Table 1 and REPRODUCE.md, Gap recurrence Slot recurrence and boundary checks for three through eight faces"
+      lean: Dice.pad_length
+      module: Solution
+      status: proved
+    - source: "Table 1 and REPRODUCE.md, Gap recurrence Slot recurrence and boundary checks for three through eight faces"
+      lean: Dice.strip_pad
+      module: Solution
+      status: proved
+    - source: "Table 1 and REPRODUCE.md, Gap recurrence Slot recurrence and boundary checks for three through eight faces"
+      lean: Dice.pad_box
+      module: Solution
+      status: proved
+    - source: "Table 1 and REPRODUCE.md, Gap recurrence Slot recurrence and boundary checks for three through eight faces"
+      lean: Dice.zeros_box
+      module: Solution
+      status: proved
+    - source: "Table 1 and REPRODUCE.md, Gap recurrence Slot recurrence and boundary checks for three through eight faces"
+      lean: Dice.slotsDP_iff
+      module: Solution
+      status: proved
+    - source: "Section 6 and Table 1, six-faced entry Six-sided obstruction and full spectrum / Table 1 and REPRODUCE.md, Gap recurrence Slot recurrence and boundary checks for three through eight faces"
+      lean: Dice.slotsDP_six_22
+      module: Solution
+      status: proved
+    - source: "Theorem 3, second part, and Lemma 7 Coordinatewise dominance and uniform sharpness of the quarter bound"
+      lean: Dice.sum_copies
+      module: Solution
+      status: proved
+    - source: "Theorem 3, second part, and Lemma 7 Coordinatewise dominance and uniform sharpness of the quarter bound"
+      lean: Dice.flat_spec
+      module: Solution
+      status: proved
+    - source: "Theorem 3, second part, and Lemma 7 Coordinatewise dominance and uniform sharpness of the quarter bound"
+      lean: Dice.flat_lower
+      module: Solution
+      status: proved
+    - source: "Theorem 3, second part, and Lemma 7 Coordinatewise dominance and uniform sharpness of the quarter bound"
+      lean: Dice.four_product
+      module: Solution
+      status: proved
+    - source: "Theorem 3, second part, and Lemma 7 Coordinatewise dominance and uniform sharpness of the quarter bound"
+      lean: Dice.quarter_bound
+      module: Solution
+      status: proved
+    - source: "Theorem 3, second part, and Lemma 7 Coordinatewise dominance and uniform sharpness of the quarter bound"
+      lean: Dice.central_pair
+      module: Solution
+      status: proved
+    - source: "Theorem 3, first part, and Lemma 6 Fixed first two scores, interval for the third"
+      lean: Dice.interpolate
+      module: Solution
+      status: proved
+    - source: "Theorem 3, first part, and Lemma 6 Fixed first two scores, interval for the third"
+      lean: Dice.scores_iff
+      module: Solution
+      status: proved
+    - source: "Theorem 3, first part, and Lemma 6 Fixed first two scores, interval for the third"
+      lean: Dice.fibre_interval
+      module: Solution
+      status: proved
+    - source: "Theorem 3, first part, and Lemma 6 Fixed first two scores, interval for the third"
+      lean: Dice.sum_bound
+      module: Solution
+      status: proved
+    - source: "Theorem 3, first part, and Lemma 6 Fixed first two scores, interval for the third / Theorem 3, second part, and Lemma 7 Coordinatewise dominance and uniform sharpness of the quarter bound"
+      lean: Dice.one_sided
+      module: Solution
+      status: proved
+    - source: "Theorem 3, first part, and Lemma 6 Fixed first two scores, interval for the third / Theorem 3, second part, and Lemma 7 Coordinatewise dominance and uniform sharpness of the quarter bound"
+      lean: Dice.dominated
+      module: Solution
+      status: proved
+    - source: "Theorem 3, first part, and Lemma 6 Fixed first two scores, interval for the third / Theorem 3, second part, and Lemma 7 Coordinatewise dominance and uniform sharpness of the quarter bound"
+      lean: Dice.down_closed
+      module: Solution
+      status: proved
+    - source: "Section 6 and Table 1, six-faced entry Six-sided obstruction and full spectrum"
+      lean: Dice.two_steps
+      module: Solution
+      status: proved
+    - source: "Section 6 and Table 1, six-faced entry Six-sided obstruction and full spectrum"
+      lean: Dice.rect
+      module: Solution
+      status: proved
+    - source: "Section 6 and Table 1, six-faced entry Six-sided obstruction and full spectrum"
+      lean: Dice.line_sum
+      module: Solution
+      status: proved
+    - source: "Section 6 and Table 1, six-faced entry Six-sided obstruction and full spectrum"
+      lean: Dice.six_indices
+      module: Solution
+      status: proved
+    - source: "Section 6 and Table 1, six-faced entry Six-sided obstruction and full spectrum"
+      lean: Dice.six_obstruction
+      module: Solution
+      status: proved
+    - source: "Section 6 and Table 1, six-faced entry Six-sided obstruction and full spectrum"
+      lean: Dice.six_infeasible
+      module: Solution
+      status: proved
+    - source: "Theorem 1, proof in Section 3 Equal-size spectrum and nonemptiness"
+      lean: Dice.scan_spec
+      module: Solution
+      status: proved
+    - source: "Theorem 1, proof in Section 3 Equal-size spectrum and nonemptiness"
+      lean: Dice.equal_scores
+      module: Solution
+      status: proved
+    - source: "Theorem 1, Proposition 11 and equation (16) Equal-size endpoint and maximin / Theorem 1, proof in Section 3 Equal-size spectrum and nonemptiness"
+      lean: Dice.test_iff
+      module: Solution
+      status: proved
+    - source: "Theorem 1, Proposition 11 and equation (16) Equal-size endpoint and maximin / Theorem 1, proof in Section 3 Equal-size spectrum and nonemptiness"
+      lean: Dice.feasible_iff
+      module: Solution
+      status: proved
+    - source: "Theorem 1, proof in Section 3 Equal-size spectrum and nonemptiness"
+      lean: Dice.feasible_mono
+      module: Solution
+      status: proved
+    - source: "Theorem 1, Proposition 11 and equation (16) Equal-size endpoint and maximin / Theorem 1, proof in Section 3 Equal-size spectrum and nonemptiness"
+      lean: Dice.maximin
+      module: Solution
+      status: proved
+    - source: "Theorem 1, proof in Section 3 Equal-size spectrum and nonemptiness"
+      lean: Dice.spectrum_iff
+      module: Solution
+      status: proved
+    - source: "Theorem 1, Proposition 11 and equation (16) Equal-size endpoint and maximin / Theorem 1, proof in Section 3 Equal-size spectrum and nonemptiness"
+      lean: Dice.endpoint_spec
+      module: Solution
+      status: proved
+    - source: "Theorem 1, proof in Section 3 Equal-size spectrum and nonemptiness"
+      lean: Dice.nonempty_iff
+      module: Solution
+      status: proved
+    - source: "Theorem 1, proof in Section 3 Equal-size spectrum and nonemptiness / Section 6 and Table 1, six-faced entry Six-sided obstruction and full spectrum"
+      lean: Dice.spectrum_six_iff
+      module: Solution
+      status: proved
+    - source: "Theorem 3, second part, and Lemma 7 Coordinatewise dominance and uniform sharpness of the quarter bound / Theorem 3, sharpness proof in Section 3 Exact one-faced middle interval used in the sharpness example"
+      lean: Dice.quarter_sharp
+      module: Solution
+      status: proved
+    - source: "Theorem 2, Section 4, Lemma 8, equations (1), (6)–(8) Quadratic golden bound and integer band for the endpoint"
+      lean: Dice.excess
+      module: Solution
+      status: proved
+    - source: "Theorem 2, Section 4, Lemma 8, equations (1), (6)–(8) Quadratic golden bound and integer band for the endpoint"
+      lean: Dice.rectangle_sum
+      module: Solution
+      status: proved
+    - source: "Theorem 2, Section 4, Lemma 8, equations (1), (6)–(8) Quadratic golden bound and integer band for the endpoint"
+      lean: Dice.triple_cost
+      module: Solution
+      status: proved
+    - source: "Theorem 2, Section 4, Lemma 8, equations (1), (6)–(8) Quadratic golden bound and integer band for the endpoint"
+      lean: Dice.pair_cost
+      module: Solution
+      status: proved
+    - source: "Theorem 2, Section 4, Lemma 8, equations (1), (6)–(8) Quadratic golden bound and integer band for the endpoint"
+      lean: Dice.pick_points
+      module: Solution
+      status: proved
+    - source: "Theorem 2, Section 4, Lemma 8, equations (1), (6)–(8) Quadratic golden bound and integer band for the endpoint"
+      lean: Dice.feasible_chord
+      module: Solution
+      status: proved
+    - source: "Theorem 2, Section 4, Lemma 8, equations (1), (6)–(8) Quadratic golden bound and integer band for the endpoint"
+      lean: Dice.falling
+      module: Solution
+      status: proved
+    - source: "Theorem 2, Section 4, Lemma 8, equations (1), (6)–(8) Quadratic golden bound and integer band for the endpoint"
+      lean: Dice.third_cost
+      module: Solution
+      status: proved
+    - source: "Theorem 2, Section 4, Lemma 8, equations (1), (6)–(8) Quadratic golden bound and integer band for the endpoint / Theorem 2, Sections 4.1 and 5.1–5.3, Lemmas 9–10, equations (9)–(13) Exact criterion for attaining precisely the lower end of that band, including n = 15"
+      lean: Dice.feasible_cover
+      module: Solution
+      status: proved
+    - source: "Theorem 2, Sections 4.1 and 5.1–5.3, Lemmas 9–10, equations (9)–(13) Exact criterion for attaining precisely the lower end of that band, including n = 15"
+      lean: Dice.point_lines
+      module: Solution
+      status: proved
+    - source: "Theorem 2, Sections 4.1 and 5.1–5.3, Lemmas 9–10, equations (9)–(13) Exact criterion for attaining precisely the lower end of that band, including n = 15"
+      lean: Dice.count_lines
+      module: Solution
+      status: proved
+    - source: "Theorem 2, Sections 4.1 and 5.1–5.3, Lemmas 9–10, equations (9)–(13) Exact criterion for attaining precisely the lower end of that band, including n = 15"
+      lean: Dice.integral_cut
+      module: Solution
+      status: proved
+    - source: "Theorem 2, Sections 4.1 and 5.1–5.3, Lemmas 9–10, equations (9)–(13) Exact criterion for attaining precisely the lower end of that band, including n = 15"
+      lean: Dice.split_limit
+      module: Solution
+      status: proved
+    - source: "Theorem 2, Sections 4.1 and 5.1–5.3, Lemmas 9–10, equations (9)–(13) Exact criterion for attaining precisely the lower end of that band, including n = 15"
+      lean: Dice.split_impossible
+      module: Solution
+      status: proved
+    - source: "Theorem 2, Sections 4.1 and 5.1–5.3, Lemmas 9–10, equations (9)–(13) Exact criterion for attaining precisely the lower end of that band, including n = 15"
+      lean: Dice.diagonal_excludes
+      module: Solution
+      status: proved
+    - source: "Theorem 2, Section 4, Lemma 8, equations (1), (6)–(8) Quadratic golden bound and integer band for the endpoint"
+      lean: Dice.taller
+      module: Solution
+      status: proved
+    - source: "Theorem 2, Section 4, Lemma 8, equations (1), (6)–(8) Quadratic golden bound and integer band for the endpoint"
+      lean: Dice.chord_area
+      module: Solution
+      status: proved
+    - source: "Theorem 4, equations (3) and (5) Unequal-size probability grid and endpoint"
+      lean: Dice.Lattice.pos
+      module: Solution
+      status: proved
+    - source: "Theorem 4, equations (3) and (5) Unequal-size probability grid and endpoint"
+      lean: Dice.Lattice.transfer_ratio
+      module: Solution
+      status: proved
+    - source: "Theorem 4, equations (3) and (5) Unequal-size probability grid and endpoint"
+      lean: Dice.Lattice.equal_ratios
+      module: Solution
+      status: proved
+    - source: "Theorem 4, equations (3) and (5) Unequal-size probability grid and endpoint"
+      lean: Dice.Lattice.strict_half
+      module: Solution
+      status: proved
+    - source: "Theorem 4, equations (3) and (5) Unequal-size probability grid and endpoint"
+      lean: Dice.Lattice.strict_iff
+      module: Solution
+      status: proved
+    - source: "Theorem 4, equations (3) and (5) Unequal-size probability grid and endpoint"
+      lean: Dice.Lattice.bounds
+      module: Solution
+      status: proved
+    - source: "Theorem 4, equations (3) and (5) Unequal-size probability grid and endpoint"
+      lean: Dice.Lattice.greatest_iff
+      module: Solution
+      status: proved
+    - source: "Theorem 4, equations (3) and (5) Unequal-size probability grid and endpoint"
+      lean: Dice.Lattice.endpoint_iff
+      module: Solution
+      status: proved
+    - source: "Theorem 4, equations (3) and (5) Unequal-size probability grid and endpoint"
+      lean: Dice.Lattice.exact_score
+      module: Solution
+      status: proved
+    - source: "Theorem 4, equations (3) and (5) Unequal-size probability grid and endpoint"
+      lean: Dice.Lattice.at_iff
+      module: Solution
+      status: proved
+    - source: "Theorem 4, equations (3) and (5) Unequal-size probability grid and endpoint"
+      lean: Dice.Lattice.spectrum_iff
+      module: Solution
+      status: proved
+    - source: "Theorem 4, equations (3) and (5) Unequal-size probability grid and endpoint"
+      lean: Dice.Lattice.rate_iff
+      module: Solution
+      status: proved
+    - source: "Theorem 1, Proposition 11 and equation (16) Equal-size endpoint and maximin"
+      lean: Dice.maximum_minimum
+      module: Solution
+      status: proved
+    - source: "Theorem 2, Section 4, Lemma 8, equations (1), (6)–(8) Quadratic golden bound and integer band for the endpoint"
+      lean: Dice.column_area
+      module: Solution
+      status: proved
+    - source: "Theorem 2, Section 4, Lemma 8, equations (1), (6)–(8) Quadratic golden bound and integer band for the endpoint"
+      lean: Dice.diagram_iff
+      module: Solution
+      status: proved
+    - source: "Theorem 2, Section 4, Lemma 8, equations (1), (6)–(8) Quadratic golden bound and integer band for the endpoint"
+      lean: Dice.average_chord
+      module: Solution
+      status: proved
+    - source: "Theorem 2, Sections 4.1 and 5.1–5.3, Lemmas 9–10, equations (9)–(13) Exact criterion for attaining precisely the lower end of that band, including n = 15"
+      lean: Dice.line_totals
+      module: Solution
+      status: proved
+    - source: "Theorem 2, Sections 4.1 and 5.1–5.3, Lemmas 9–10, equations (9)–(13) Exact criterion for attaining precisely the lower end of that band, including n = 15"
+      lean: Dice.count_step
+      module: Solution
+      status: proved
+    - source: "Sections 1–2, definitions of scores and encoding Word and ordered-pair semantics"
+      lean: Dice.all_pairs
+      module: Solution
+      status: proved
+    - source: "Sections 1–2, definitions of scores and encoding Word and ordered-pair semantics"
+      lean: Dice.scattered_pairs
+      module: Solution
+      status: proved
+    - source: "Sections 1–2, definitions of scores and encoding Word and ordered-pair semantics"
+      lean: Dice.displayed_words
+      module: Solution
+      status: proved
+    - source: "Proposition 11 and equations (14)–(16) Prefix recurrence, reversal, recovery, endpoint table, word size and operation bound"
+      lean: Dice.reached_step
+      module: Solution
+      status: proved
+    - source: "Proposition 11 and equations (14)–(16) Prefix recurrence, reversal, recovery, endpoint table, word size and operation bound"
+      lean: Dice.lt_maximum
+      module: Solution
+      status: proved
+    - source: "Proposition 11 and equations (14)–(16) Prefix recurrence, reversal, recovery, endpoint table, word size and operation bound"
+      lean: Dice.lt_guard
+      module: Solution
+      status: proved
+    - source: "Proposition 11 and equations (14)–(16) Prefix recurrence, reversal, recovery, endpoint table, word size and operation bound"
+      lean: Dice.lt_extend
+      module: Solution
+      status: proved
+    - source: "Proposition 11 and equations (14)–(16) Prefix recurrence, reversal, recovery, endpoint table, word size and operation bound"
+      lean: Dice.best_spec
+      module: Solution
+      status: proved
+    - source: "Proposition 11 and equations (14)–(16) Prefix recurrence, reversal, recovery, endpoint table, word size and operation bound"
+      lean: Dice.wins_snoc
+      module: Solution
+      status: proved
+    - source: "Proposition 11 and equations (14)–(16) Prefix recurrence, reversal, recovery, endpoint table, word size and operation bound"
+      lean: Dice.reverse_count
+      module: Solution
+      status: proved
+    - source: "Proposition 11 and equations (14)–(16) Prefix recurrence, reversal, recovery, endpoint table, word size and operation bound"
+      lean: Dice.scores_reverse
+      module: Solution
+      status: proved
+    - source: "Proposition 11 and equations (14)–(16) Prefix recurrence, reversal, recovery, endpoint table, word size and operation bound"
+      lean: Dice.scores_best_iff
+      module: Solution
+      status: proved
+    - source: "Proposition 11 and equations (14)–(16) Prefix recurrence, reversal, recovery, endpoint table, word size and operation bound"
+      lean: Dice.Trace.fits_iff
+      module: Solution
+      status: proved
+    - source: "Proposition 11 and equations (14)–(16) Prefix recurrence, reversal, recovery, endpoint table, word size and operation bound"
+      lean: Dice.Trace.first_iff
+      module: Solution
+      status: proved
+    - source: "Proposition 11 and equations (14)–(16) Prefix recurrence, reversal, recovery, endpoint table, word size and operation bound"
+      lean: Dice.Trace.recover_spec
+      module: Solution
+      status: proved
+    - source: "Proposition 11 and equations (14)–(16) Prefix recurrence, reversal, recovery, endpoint table, word size and operation bound"
+      lean: Dice.Trace.endpoint_table
+      module: Solution
+      status: proved
+    - source: "Proposition 11 and equations (14)–(16) Prefix recurrence, reversal, recovery, endpoint table, word size and operation bound"
+      lean: Dice.Work.cell_charge
+      module: Solution
+      status: proved
+    - source: "Proposition 11 and equations (14)–(16) Prefix recurrence, reversal, recovery, endpoint table, word size and operation bound"
+      lean: Dice.Work.cell_sound
+      module: Solution
+      status: proved
+    - source: "Proposition 11 and equations (14)–(16) Prefix recurrence, reversal, recovery, endpoint table, word size and operation bound"
+      lean: Dice.Work.stored
+      module: Solution
+      status: proved
+    - source: "Proposition 11 and equations (14)–(16) Prefix recurrence, reversal, recovery, endpoint table, word size and operation bound"
+      lean: Dice.Work.word_bits
+      module: Solution
+      status: proved
+    - source: "Proposition 11 and equations (14)–(16) Prefix recurrence, reversal, recovery, endpoint table, word size and operation bound"
+      lean: Dice.Work.grid_index
+      module: Solution
+      status: proved
+    - source: "Proposition 11 and equations (14)–(16) Prefix recurrence, reversal, recovery, endpoint table, word size and operation bound"
+      lean: Dice.Work.grid_test
+      module: Solution
+      status: proved
+    - source: "Proposition 11 and equations (14)–(16) Prefix recurrence, reversal, recovery, endpoint table, word size and operation bound"
+      lean: Dice.Work.bill_bound
+      module: Solution
+      status: proved
+    - source: "Proposition 11 and equations (14)–(16) Prefix recurrence, reversal, recovery, endpoint table, word size and operation bound"
+      lean: Dice.Work.total
+      module: Solution
+      status: proved
+    - source: "Theorem 2, Sections 4.1 and 5.1–5.3, Lemmas 9–10, equations (9)–(13) Exact criterion for attaining precisely the lower end of that band, including n = 15"
+      lean: Dice.short_chord
+      module: Solution
+      status: proved
+    - source: "Theorem 2, Sections 4.1 and 5.1–5.3, Lemmas 9–10, equations (9)–(13) Exact criterion for attaining precisely the lower end of that band, including n = 15"
+      lean: Dice.end_chord
+      module: Solution
+      status: proved
+    - source: "Theorem 2, Sections 4.1 and 5.1–5.3, Lemmas 9–10, equations (9)–(13) Exact criterion for attaining precisely the lower end of that band, including n = 15"
+      lean: Dice.chord_height
+      module: Solution
+      status: proved
+    - source: "Theorem 2, Sections 4.1 and 5.1–5.3, Lemmas 9–10, equations (9)–(13) Exact criterion for attaining precisely the lower end of that band, including n = 15"
+      lean: Dice.small_left
+      module: Solution
+      status: proved
+    - source: "Theorem 2, Sections 4.1 and 5.1–5.3, Lemmas 9–10, equations (9)–(13) Exact criterion for attaining precisely the lower end of that band, including n = 15"
+      lean: Dice.shape_sorted
+      module: Solution
+      status: proved
+    - source: "Theorem 2, Sections 4.1 and 5.1–5.3, Lemmas 9–10, equations (9)–(13) Exact criterion for attaining precisely the lower end of that band, including n = 15"
+      lean: Dice.rectangle
+      module: Solution
+      status: proved
+    - source: "Theorem 2, Sections 4.1 and 5.1–5.3, Lemmas 9–10, equations (9)–(13) Exact criterion for attaining precisely the lower end of that band, including n = 15"
+      lean: Dice.narrow_cases
+      module: Solution
+      status: proved
+    - source: "Theorem 2, Sections 4.1 and 5.1–5.3, Lemmas 9–10, equations (9)–(13) Exact criterion for attaining precisely the lower end of that band, including n = 15"
+      lean: Dice.beats_floor
+      module: Solution
+      status: proved
+    - source: "Theorem 2, Sections 4.1 and 5.1–5.3, Lemmas 9–10, equations (9)–(13) Exact criterion for attaining precisely the lower end of that band, including n = 15"
+      lean: Dice.fifteen_line
+      module: Solution
+      status: proved
+    - source: "Theorem 2, Sections 4.1 and 5.1–5.3, Lemmas 9–10, equations (9)–(13) Exact criterion for attaining precisely the lower end of that band, including n = 15"
+      lean: Dice.fifteen_cover
+      module: Solution
+      status: proved
+    - source: "Theorem 2, Sections 4.1 and 5.1–5.3, Lemmas 9–10, equations (9)–(13) Exact criterion for attaining precisely the lower end of that band, including n = 15"
+      lean: Dice.allTo_get
+      module: Solution
+      status: proved
+    - source: "Theorem 2, Sections 4.1 and 5.1–5.3, Lemmas 9–10, equations (9)–(13) Exact criterion for attaining precisely the lower end of that band, including n = 15"
+      lean: Dice.small_ok
+      module: Solution
+      status: proved
+    - source: "Theorem 2, Sections 4.1 and 5.1–5.3, Lemmas 9–10, equations (9)–(13) Exact criterion for attaining precisely the lower end of that band, including n = 15"
+      lean: Dice.small_excludes
+      module: Solution
+      status: proved
+    - source: "Theorem 2, Section 5.4 Arbitrarily large n with a loss of at least n/4 grid positions and arbitrarily large n with no loss"
+      lean: Dice.pell_pair
+      module: Solution
+      status: proved
+    - source: "Theorem 2, Section 5.4 Arbitrarily large n with a loss of at least n/4 grid positions and arbitrarily large n with no loss"
+      lean: Dice.pell_large
+      module: Solution
+      status: proved
+    - source: "Theorem 2, Section 5.4 Arbitrarily large n with a loss of at least n/4 grid positions and arbitrarily large n with no loss"
+      lean: Dice.gap_witness
+      module: Solution
+      status: proved
+    - source: "Theorem 2, Section 5.4 Arbitrarily large n with a loss of at least n/4 grid positions and arbitrarily large n with no loss"
+      lean: Dice.gap_sequence
+      module: Solution
+      status: proved
+    - source: "Theorem 2, Section 5.4 Arbitrarily large n with a loss of at least n/4 grid positions and arbitrarily large n with no loss"
+      lean: Dice.zero_sequence
+      module: Solution
+      status: proved
+    - source: "Theorem 2, Section 4, Lemma 8, equations (1), (6)–(8) Quadratic golden bound and integer band for the endpoint"
+      lean: Dice.golden_exists
+      module: Solution
+      status: proved
+    - source: "Theorem 2, Section 4, Lemma 8, equations (1), (6)–(8) Quadratic golden bound and integer band for the endpoint"
+      lean: Dice.Golden.top
+      module: Solution
+      status: proved
+    - source: "Theorem 1, Proposition 11 and equation (16) Equal-size endpoint and maximin"
+      lean: Dice.endpoint_feasible
+      module: Solution
+      status: proved
+    - source: "Theorem 2, Section 4, Lemma 8, equations (1), (6)–(8) Quadratic golden bound and integer band for the endpoint"
+      lean: Dice.square_lower
+      module: Solution
+      status: proved
+    - source: "Theorem 2, Section 4, Lemma 8, equations (1), (6)–(8) Quadratic golden bound and integer band for the endpoint"
+      lean: Dice.no_chord_above
+      module: Solution
+      status: proved
+    - source: "Theorem 2, Section 4, Lemma 8, equations (1), (6)–(8) Quadratic golden bound and integer band for the endpoint"
+      lean: Dice.feasible_golden
+      module: Solution
+      status: proved
+    - source: "Theorem 2, Section 4, Lemma 8, equations (1), (6)–(8) Quadratic golden bound and integer band for the endpoint"
+      lean: Dice.endpoint_band
+      module: Solution
+      status: proved
+    - source: "Theorem 2, Sections 4.1 and 5.1–5.3, Lemmas 9–10, equations (9)–(13) Exact criterion for attaining precisely the lower end of that band, including n = 15"
+      lean: Dice.sorted_excluded
+      module: Solution
+      status: proved
+    - source: "Theorem 2, Sections 4.1 and 5.1–5.3, Lemmas 9–10, equations (9)–(13) Exact criterion for attaining precisely the lower end of that band, including n = 15"
+      lean: Dice.plateau_iff
+      module: Solution
+      status: proved
+    - source: "Theorem 2, Sections 4.1 and 5.1–5.3, Lemmas 9–10, equations (9)–(13) Exact criterion for attaining precisely the lower end of that band, including n = 15"
+      lean: Dice.endpoint_fifteen
+      module: Solution
+      status: proved
+    - source: "Theorem 2, Section 5.4 Arbitrarily large n with a loss of at least n/4 grid positions and arbitrarily large n with no loss"
+      lean: Dice.linear_gap
+      module: Solution
+      status: proved
+    - source: "Theorem 2, Section 5.4 Arbitrarily large n with a loss of at least n/4 grid positions and arbitrarily large n with no loss"
+      lean: Dice.zero_gap
+      module: Solution
+      status: proved
+    - source: "REPRODUCE.md, The family with face counts 4, 6 and c Exact spectrum for (4,6,c), all positive c"
+      lean: Dice.upper_cons
+      module: Solution
+      status: proved
+    - source: "REPRODUCE.md, The family with face counts 4, 6 and c Exact spectrum for (4,6,c), all positive c"
+      lean: Dice.slopes
+      module: Solution
+      status: proved
+    - source: "REPRODUCE.md, The family with face counts 4, 6 and c Exact spectrum for (4,6,c), all positive c"
+      lean: Dice.family_bound
+      module: Solution
+      status: proved
+    - source: "REPRODUCE.md, The family with face counts 4, 6 and c Exact spectrum for (4,6,c), all positive c"
+      lean: Dice.family_witness
+      module: Solution
+      status: proved
+    - source: "REPRODUCE.md, The family with face counts 4, 6 and c Exact spectrum for (4,6,c), all positive c"
+      lean: Dice.family_iff
+      module: Solution
+      status: proved
+    - source: "Table 1 and REPRODUCE.md, Gap recurrence Slot recurrence and boundary checks for three through eight faces"
+      lean: Dice.bracket
+      module: Solution
+      status: proved
+    - source: "Table 1 and REPRODUCE.md, Gap recurrence Slot recurrence and boundary checks for three through eight faces"
+      lean: Dice.example_three
+      module: Solution
+      status: proved
+    - source: "Table 1 and REPRODUCE.md, Gap recurrence Slot recurrence and boundary checks for three through eight faces"
+      lean: Dice.example_four
+      module: Solution
+      status: proved
+    - source: "Table 1 and REPRODUCE.md, Gap recurrence Slot recurrence and boundary checks for three through eight faces"
+      lean: Dice.example_five
+      module: Solution
+      status: proved
+    - source: "Table 1 and REPRODUCE.md, Gap recurrence Slot recurrence and boundary checks for three through eight faces"
+      lean: Dice.example_six
+      module: Solution
+      status: proved
+    - source: "Table 1 and REPRODUCE.md, Gap recurrence Slot recurrence and boundary checks for three through eight faces"
+      lean: Dice.example_seven
+      module: Solution
+      status: proved
+    - source: "Table 1 and REPRODUCE.md, Gap recurrence Slot recurrence and boundary checks for three through eight faces"
+      lean: Dice.example_eight
+      module: Solution
+      status: proved
+    - source: "Section 6 and Table 1, six-faced entry Six-sided obstruction and full spectrum / Table 1 and REPRODUCE.md, Gap recurrence Slot recurrence and boundary checks for three through eight faces"
+      lean: Dice.six_rounding
+      module: Solution
+      status: proved
+    - source: "Sections 1–2, definitions of scores and encoding Word and ordered-pair semantics"
+      lean: Dice.encoding
+      module: Solution
+      status: proved
+    - source: "Sections 1–2, definitions of scores and encoding Word and ordered-pair semantics"
+      lean: Dice.word_length
+      module: Solution
+      status: proved
+    - source: "Sections 1–2, definitions of scores and encoding Word and ordered-pair semantics"
+      lean: Dice.labels_length
+      module: Solution
+      status: proved
+    - source: "Sections 1–2, definitions of scores and encoding Word and ordered-pair semantics"
+      lean: Dice.labels_ge
+      module: Solution
+      status: proved
+    - source: "Sections 1–2, definitions of scores and encoding Word and ordered-pair semantics"
+      lean: Dice.add_min
+      module: Solution
+      status: proved
+    - source: "Sections 1–2, definitions of scores and encoding Word and ordered-pair semantics"
+      lean: Dice.below_all
+      module: Solution
+      status: proved
+    - source: "Sections 1–2, definitions of scores and encoding Word and ordered-pair semantics"
+      lean: Dice.wins_pairs
+      module: Solution
+      status: proved
+    - source: "Theorem 3, sharpness proof in Section 3 Exact one-faced middle interval used in the sharpness example"
+      lean: Dice.lo_binary
+      module: Solution
+      status: proved
+    - source: "Theorem 3, sharpness proof in Section 3 Exact one-faced middle interval used in the sharpness example"
+      lean: Dice.lo_binary_one
+      module: Solution
+      status: proved
+    - source: "Theorem 3, sharpness proof in Section 3 Exact one-faced middle interval used in the sharpness example"
+      lean: Dice.binary_lower
+      module: Solution
+      status: proved
+    - source: "Theorem 3, sharpness proof in Section 3 Exact one-faced middle interval used in the sharpness example"
+      lean: Dice.singleton_middle
+      module: Solution
+      status: proved
+    - source: "Theorem 3, second part, and Lemma 7 Coordinatewise dominance and uniform sharpness of the quarter bound / Theorem 3, sharpness proof in Section 3 Exact one-faced middle interval used in the sharpness example"
+      lean: Dice.sharp_family
+      module: Solution
+      status: proved
+    - source: "Theorem 3, first part, and Lemma 6 Fixed first two scores, interval for the third"
+      lean: Dice.two_scores
+      module: Solution
+      status: proved
+    - source: "Theorem 3, second part, and Lemma 7 Coordinatewise dominance and uniform sharpness of the quarter bound / Proposition 11 and equations (14)–(16) Prefix recurrence, reversal, recovery, endpoint table, word size and operation bound"
+      lean: Dice.best_one_sided
+      module: Solution
+      status: proved
+    - source: "Theorem 1, Proposition 11 and equation (16) Equal-size endpoint and maximin / Proposition 11 and equations (14)–(16) Prefix recurrence, reversal, recovery, endpoint table, word size and operation bound"
+      lean: Dice.prefix_threshold
+      module: Solution
+      status: proved
+    - source: "Proposition 11 and equations (14)–(16) Prefix recurrence, reversal, recovery, endpoint table, word size and operation bound"
+      lean: Dice.table_bound
+      module: Solution
+      status: proved
+    - source: "Table 1 and REPRODUCE.md, Gap recurrence Slot recurrence and boundary checks for three through eight faces"
+      lean: Dice.recurrences_agree
+      module: Solution
+      status: proved
+    - source: "Theorem 3, second part, and Lemma 7 Coordinatewise dominance and uniform sharpness of the quarter bound"
+      lean: Dice.sharp_constant
+      module: Solution
+      status: proved
+    - source: "Theorem 2, Sections 4.1 and 5.1–5.3, Lemmas 9–10, equations (9)–(13) Exact criterion for attaining precisely the lower end of that band, including n = 15"
+      lean: Dice.endpoint_dvd
+      module: Solution
+      status: proved
+    - source: "Theorem 2, Sections 4.1 and 5.1–5.3, Lemmas 9–10, equations (9)–(13) Exact criterion for attaining precisely the lower end of that band, including n = 15"
+      lean: Dice.fifteen_cap
+      module: Solution
+      status: proved
+    - source: "Theorem 2, Sections 4.1 and 5.1–5.3, Lemmas 9–10, equations (9)–(13) Exact criterion for attaining precisely the lower end of that band, including n = 15"
+      lean: Dice.small_census
+      module: Solution
+      status: proved
